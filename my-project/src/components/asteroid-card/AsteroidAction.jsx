@@ -1,6 +1,6 @@
 import styles from "./AsteroidAction.module.css";
 
-export const AsteroidAction = () => {
+export const AsteroidAction = ({isDangerous}) => {
   return (
     <div className={styles.container}>
       <div>Оценка:</div>
