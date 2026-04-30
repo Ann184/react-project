@@ -1,22 +1,25 @@
-import styles from "./AsteroidAction.module.css";
 import { useAction } from "../../ActionContext";
+import styles from "./AsteroidAction.module.css";
 
 export const AsteroidAction = ({ isDangerous, asteroid }) => {
-  const { addToBasket } = useAction();
+    const { addToBasket } = useAction();
 
-  const handleClick = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    addToBasket(asteroid);
-  };
+    const handleAdd = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
 
-  return (
-    <div className={styles.container}>
-      <div>Оценка:</div>
-      <div>{isDangerous ? "Опасен" : "Не опасен"}</div>
-      <button className={styles.button} onClick={handleClick}>
-        На уничтожение
-      </button>
-    </div>
-  );
+        addToBasket(asteroid);
+    };
+
+    return (
+        <div className={styles.container}>
+            <div>Оценка:</div>
+            <div style={{ fontWeight: 'bold' }}>
+                {isDangerous ? 'Опасен' : 'Не опасен'}
+            </div>
+            <button className={styles.button} onClick={handleAdd}>
+                На уничтожение
+            </button>
+        </div>
+    );
 };
