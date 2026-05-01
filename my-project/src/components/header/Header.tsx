@@ -1,6 +1,8 @@
 import styles from "./Header.module.css";
+import { NavLink } from "react-router";
+import { memo } from "react";
 
-export const Header = () => {
+export const Header = memo(() => {
   return (
     <header className={styles.header}>
       <div className={styles.container}>
@@ -13,10 +15,23 @@ export const Header = () => {
         </div>
         
         <nav className={styles.nav}>
-          <span className={styles.activeLink}>Астероиды</span>
-          <span className={styles.link}>Уничтожение</span>
+          <NavLink 
+            to="/" 
+            className={({ isActive }) => isActive ? styles.activeLink : styles.link}
+          >
+            Астероиды
+          </NavLink>
+
+          <NavLink 
+            to="/destroyment" 
+            className={({ isActive }) => isActive ? styles.activeLink : styles.link}
+          >
+            Уничтожение
+          </NavLink>
         </nav>
       </div>
     </header>
   );
-};
+});
+
+Header.displayName = "Header";
