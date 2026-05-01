@@ -1,6 +1,10 @@
+import { memo } from "react";
+import { useAction } from "../../ActionContext";
 import styles from "./AsteroidData.module.css";
 
-export const AsteroidData = ({ name, date, distance, size, imageType, isKilometers }) => {
+export const AsteroidData = memo(({ name, date, distance, size, imageType }) => {
+    const { isKilometers } = useAction();
+
     if (!distance && !size) {
         return <div className={styles.container}>Загрузка данных...</div>;
     }
@@ -35,4 +39,6 @@ export const AsteroidData = ({ name, date, distance, size, imageType, isKilomete
             </div>
         </div>
     );
-};
+});
+
+AsteroidData.displayName = "AsteroidData";
